@@ -1,0 +1,83 @@
+/* ═══════════════════════════════════════════
+   CINEMATIC HERO CSS
+═══════════════════════════════════════════ */
+
+.ch-wrapper {
+  position: relative;
+  width: 100%;
+  background: #f8fafc;
+  /* Marketplace background */
+  overflow: hidden;
+}
+
+/* Container for the 3D canvas (fixed to viewport size) */
+.ch-canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(ellipse 90% 90% at 50% 40%,
+      #ffffff 0%,
+      #f8fafc 40%,
+      #f1f5f9 100%);
+  overflow: hidden;
+}
+
+/* ── Animated ambient particles ── */
+.ch-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ch-particle {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  animation: ch-rise linear infinite;
+}
+
+@keyframes ch-rise {
+  0% {
+    transform: translateY(105vh) translateX(0) scale(0.1);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-8vh) translateX(var(--dx, 0px)) scale(1);
+    opacity: 0;
+  }
+}
+
+.ch-bottom-vignette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(to top, #0a0400 0%, transparent 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ch-top-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, transparent 100%);
+  z-index: 4;
+  pointer-events: none;
+}

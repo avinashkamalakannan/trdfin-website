@@ -1,0 +1,290 @@
+/* ═══════════════════════════════════════════════════════════
+   IMMERSIVE HERO SECTION - CSS
+═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+.immersive-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #050505;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  /* Clips background, doesn't block scroll since it's just one section */
+}
+
+/* ── Cinematic Background ── */
+.hero-bg-wrapper {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  z-index: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.hero-bg-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  /* Lighter Shadow Black overlay */
+  background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.5) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+/* ── Hero Content ── */
+.hero-content {
+  position: absolute;
+  top: 25%;
+  /* Moved up higher */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  width: 90%;
+  max-width: 900px;
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 1.5rem 0;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  letter-spacing: -2px;
+  color: #ffffff;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #063994 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-title .text-gradient {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 2.5rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.hero-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: #063994;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 10px 20px rgba(95, 219, 251, 0.3);
+}
+
+.btn-primary:hover {
+  background: #ffffff;
+  color: #003399;
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(95, 219, 251, 0.5);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background: rgba(95, 219, 251, 0.15);
+  border-color: #063994;
+}
+
+/* ── 3D Arc Gallery ── */
+.hero-gallery-perspective {
+  position: absolute;
+  bottom: 8%;
+  /* Moved up so it doesn't clip behind the next section */
+  left: 0;
+  width: 100%;
+  height: 350px;
+  perspective: 1500px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hero-gallery-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-card {
+  position: absolute;
+  width: 240px;
+  height: 320px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(95, 219, 251, 0.15);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform, filter;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hero-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.hero-card-image-wrapper {
+  width: 100%;
+  height: 70%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-card:hover .hero-card-image {
+  transform: scale(1.1);
+}
+
+.hero-card-glare {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  /* Light white/black glare */
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-25deg);
+  transition: left 0.8s ease;
+}
+
+.hero-card:hover .hero-card-glare {
+  left: 200%;
+}
+
+.hero-card-info {
+  padding: 1rem;
+  height: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.hero-card-info h3 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0d1b3e;
+  /* Darker for high contrast on white */
+}
+
+.hero-card-info p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #063994;
+  /* Logo color */
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: clamp(3rem, 6vw, 5rem);
+  }
+
+  .hero-card {
+    width: 200px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-content {
+    top: 35%;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    margin-top: 2.5rem;
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  .hero-gallery-perspective {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(2.2rem, 8vw, 3rem);
+  }
+
+  .hero-btn {
+    padding: 0.85rem 1.5rem;
+    font-size: 0.9rem;
+    width: 100%;
+  }
+}

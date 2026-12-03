@@ -1,0 +1,238 @@
+/* ─────────────────────────────────────────────
+   INDUSTRY SECTION – Zigzag Layout with GSAP
+───────────────────────────────────────────── */
+
+.industry {
+  padding: 7rem 2rem;
+  background: #f8fafc;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle background pattern */
+.industry::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 20%, rgba(6, 57, 148, 0.04) 0%, transparent 60%),
+                    radial-gradient(circle at 80% 80%, rgba(83, 200, 237, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.ind-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ─── HEADER ─── */
+.ind-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  opacity: 0; /* GSAP animates this in */
+}
+
+.ind-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--primary-light, #063994);
+  background: rgba(83, 200, 237, 0.1);
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  margin-bottom: 1.25rem;
+}
+
+.ind-header h2 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
+  color: #0d1b3e;
+}
+
+.ind-header p {
+  color: #64748b;
+  font-size: 1.1rem;
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ─── ZIGZAG WRAPPER ─── */
+.ind-zigzag {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+}
+
+/* ─── SINGLE ZIGZAG CARD ─── */
+.ind-zig-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* Reversed: content left, image right */
+.ind-zig-reversed {
+  direction: rtl;
+}
+.ind-zig-reversed > * {
+  direction: ltr;
+}
+
+/* ─── IMAGE SIDE ─── */
+.ind-zig-img-wrap {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+  opacity: 0; /* GSAP animates */
+}
+
+.ind-zig-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.ind-zig-img-wrap:hover .ind-zig-img {
+  transform: scale(1.05);
+}
+
+.ind-zig-img-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+.ind-zig-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+/* ─── CONTENT SIDE ─── */
+.ind-zig-content {
+  padding: 1rem 0;
+  opacity: 0; /* GSAP animates */
+}
+
+.ind-zig-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.ind-zig-content:hover .ind-zig-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.ind-zig-line {
+  height: 3px;
+  width: 0; /* GSAP animates width */
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.ind-zig-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0d1b3e;
+  margin: 0 0 1rem 0;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.ind-zig-desc {
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin: 0 0 2rem 0;
+}
+
+.ind-zig-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 2px;
+  transition: gap 0.25s ease, opacity 0.25s ease;
+}
+
+.ind-zig-cta:hover {
+  gap: 0.85rem;
+  opacity: 0.8;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .ind-zig-card {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* Remove RTL trick on mobile so image always comes first */
+  .ind-zig-reversed {
+    direction: ltr;
+  }
+
+  .ind-zigzag {
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .industry {
+    padding: 5rem 1.5rem;
+  }
+
+  .ind-header h2 {
+    font-size: 2rem;
+  }
+
+  .ind-zig-title {
+    font-size: 1.4rem;
+  }
+
+  .ind-header {
+    margin-bottom: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .industry {
+    padding: 3rem 1rem;
+  }
+  .ind-header h2 {
+    font-size: 1.75rem;
+  }
+  .ind-zig-title {
+    font-size: 1.25rem;
+  }
+  .ind-zig-img-wrap {
+    aspect-ratio: 1/1;
+  }
+}

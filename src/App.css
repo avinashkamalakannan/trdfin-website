@@ -1,0 +1,49 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  width: 100%;
+}
+
+main {
+  flex: 1;
+}
+
+/* Marketplace page — navbar floats over the 3D scene */
+.marketplace-app {
+  min-height: 100vh;
+  overflow-x: clip;
+  width: 100%;
+  position: relative;
+}
+
+.marketplace-app .navbar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(8, 6, 4, 0.55) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+  box-shadow: none !important;
+}
+
+/* Force navbar links white on marketplace (Desktop only) */
+@media (min-width: 769px) {
+  .marketplace-app .navbar-links a,
+  .marketplace-app .navbar-links a.active {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+  
+  .marketplace-app .navbar-links a:hover {
+    color: #ffffff !important;
+  }
+}
+
+/* Active link underline in warm gold */
+.marketplace-app .navbar-links a.active {
+  border-bottom-color: #e8a045 !important;
+}

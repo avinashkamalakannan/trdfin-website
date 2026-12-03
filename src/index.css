@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #003399;
+  --secondary: #ffffff;
+  --tertiary: #1d64b6;
+  --quaternary: #398fcf;
+  --quinary: #063994;
+  
+  /* Legacy variables pointing to new palette for compatibility */
+  --primary-dark: var(--primary);
+  --primary-light: #063994;
+  
+  --bg-color: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(0, 51, 153, 0.15); /* Updated from rgba(6, 57, 148, 0.15) */
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--quinary));
+  --font-sans: 'Arial', Helvetica, sans-serif;
+  --font-serif: 'Arial', Helvetica, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-dark);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GLOBAL BUTTON COLOR OVERRIDE (#063994)
+═══════════════════════════════════════════════════════════ */
+.btn-primary, 
+.hero-btn, 
+.cp-btn-primary, 
+.cta-brand-btn, 
+.services-cta-btn, 
+.submit-btn, 
+.btn-apply, 
+.cp-search-btn,
+.ap-play-btn {
+  background: #063994 !important;
+  background-color: #063994 !important;
+  color: #ffffff !important;
+  border-color: #063994 !important;
+}
+
+.btn-primary:hover, 
+.hero-btn:hover, 
+.cp-btn-primary:hover, 
+.cta-brand-btn:hover, 
+.services-cta-btn:hover, 
+.submit-btn:hover, 
+.btn-apply:hover, 
+.cp-search-btn:hover,
+.ap-play-btn:hover {
+  background: #063994 !important;
+  background-color: #063994 !important;
+  color: #ffffff !important;
+  border-color: #063994 !important;
+}
+
+/* Also ensure any CSS variable referencing the primary color is perfectly aligned */
+:root {
+  --cp-primary: #063994;
+  --primary-dark: #063994;
+}

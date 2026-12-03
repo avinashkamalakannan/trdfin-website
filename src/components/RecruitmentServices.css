@@ -1,0 +1,147 @@
+.services-showcase {
+  padding: 4rem 2rem 5rem 2rem;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.rs-section-header-centered {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.rs-eyebrow-line {
+  width: 80px;
+  height: 1.5px;
+  background-color: #063994;
+  opacity: 0.4;
+}
+
+.rs-eyebrow-text {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  color: #063994;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.showcase-card {
+  display: flex;
+  flex-direction: column;
+  opacity: 0; /* for gsap */
+  will-change: transform, opacity;
+}
+
+.showcase-image-wrapper {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.showcase-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.showcase-card:hover .showcase-image-wrapper img {
+  transform: scale(1.05);
+}
+
+.showcase-card.tall .showcase-image-wrapper {
+  aspect-ratio: 3 / 4;
+}
+
+.showcase-card.short .showcase-image-wrapper {
+  aspect-ratio: 4 / 3;
+}
+
+.showcase-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.showcase-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-main);
+}
+
+.showcase-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.showcase-desc {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0.4rem 0 0 0;
+  line-height: 1.6;
+}
+
+.showcase-link {
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.3s ease;
+}
+
+.showcase-link:hover {
+  opacity: 0.6;
+}
+
+@media (max-width: 992px) {
+  .showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .services-showcase {
+    padding: 4rem 1.5rem;
+  }
+  .showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  
+  .rs-section-header-centered {
+    margin-bottom: 3rem;
+  }
+  
+  .rs-eyebrow-line {
+    width: 40px;
+  }
+  
+  .rs-eyebrow-text {
+    font-size: 0.9rem;
+  }
+
+  .showcase-card.short .showcase-image-wrapper {
+    aspect-ratio: 3 / 4;
+  }
+}

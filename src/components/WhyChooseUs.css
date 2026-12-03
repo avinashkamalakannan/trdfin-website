@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&display=swap');
+
+.why-choose-us-section {
+  background-color: #ffffff;
+  padding: 4rem 2rem;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.wcu-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+
+/* Left Content */
+.wcu-left {
+  flex: 1;
+}
+
+.wcu-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(83, 200, 237, 0.15); /* light blue bg */
+  padding: 0.4rem 1rem 0.4rem 0.4rem;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+}
+
+.wcu-badge-icon {
+  background-color: var(--primary-dark);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.75rem;
+}
+
+.wcu-badge span {
+  color: var(--primary-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.wcu-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  color: #0b1528; /* Deep dark blue */
+  font-weight: 800;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.wcu-title span {
+  color: #063994; /* TRDFIN logo blue */
+  font-style: italic;
+  font-weight: 800;
+}
+
+.wcu-description {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  max-width: 90%;
+}
+
+/* Accordion */
+.wcu-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wcu-accordion-item {
+  background-color: #f7f9f8;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.wcu-accordion-item.expanded {
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.wcu-accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wcu-accordion-icon-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.wcu-item-icon {
+  background-color: var(--primary-dark);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wcu-item-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.wcu-accordion-toggle {
+  background-color: rgba(83, 200, 237, 0.15);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-dark);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.wcu-accordion-toggle.active {
+  background-color: rgba(83, 200, 237, 0.3);
+}
+
+.wcu-accordion-body {
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.wcu-accordion-content {
+  padding: 0 1.5rem 1.5rem 4.5rem;
+}
+
+.wcu-accordion-content p {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Right Images */
+.wcu-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wcu-images-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 600px;
+}
+
+.wcu-main-img {
+  width: 75%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.wcu-floating-img {
+  width: 45%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  position: absolute;
+  right: 0;
+  top: 10%;
+  border: 6px solid #ffffff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .wcu-container {
+    flex-direction: column;
+  }
+  
+  .wcu-right {
+    width: 100%;
+    margin-top: 3rem;
+    justify-content: center;
+  }
+  
+  .wcu-title {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .wcu-title {
+    font-size: 2.5rem;
+  }
+  
+  .wcu-accordion-content {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+  }
+  
+  .wcu-images-wrapper {
+    height: 450px;
+  }
+}
+
+@media (max-width: 480px) {
+  .why-choose-us-section {
+    padding: 3rem 1rem;
+  }
+  .wcu-title {
+    font-size: 2rem;
+  }
+  .wcu-images-wrapper {
+    height: 350px;
+  }
+  .wcu-floating-img {
+    height: 150px;
+  }
+}
