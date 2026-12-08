@@ -114,7 +114,7 @@ app.post('/api/contact', async (req, res) => {
                     <td style="background-color:#0f172a; padding:20px 30px; text-align:center; color:#94a3b8; font-size:12px; line-height:1.6;">
                       <strong style="color:#ffffff; font-size:13px;">TRDFIN Support Services Pvt Ltd</strong><br />
                       Kovilambakkam, Chennai, Tamil Nadu 600129, India<br />
-                      <span style="color:#53C8ED;">reach@trdfin.in</span> &bull; +91 97907 49449 &bull; <a href="https://www.trdfin.in" style="color:#53C8ED; text-decoration:none;">www.trdfin.in</a>
+                      <span style="color:#53C8ED;">info@trdfin.in</span> &bull; +91-44-40544100 / 200 &bull; <a href="https://www.trdfin.in" style="color:#53C8ED; text-decoration:none;">www.trdfin.in</a>
                     </td>
                   </tr>
                 </table>

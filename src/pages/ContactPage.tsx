@@ -150,7 +150,7 @@ const ContactPage: React.FC = () => {
                 </div>
                 <div className="cp-contact-text">
                   <h4>Phone Number</h4>
-                  <p>+91 97907 49449</p>
+                  <p>+91-44-40544100 / 200</p>
                 </div>
               </div>
               <div className="cp-contact-item">
@@ -159,7 +159,7 @@ const ContactPage: React.FC = () => {
                 </div>
                 <div className="cp-contact-text">
                   <h4>Email Address</h4>
-                  <p>reach@trdfin.in</p>
+                  <p>info@trdfin.in</p>
                 </div>
               </div>
               <div className="cp-contact-item">
@@ -177,7 +177,7 @@ const ContactPage: React.FC = () => {
                 </div>
                 <div className="cp-contact-text">
                   <h4>Address</h4>
-                  <p>Chennai, India</p>
+                  <p>Kovilambakkam, Chennai-600129</p>
                 </div>
               </div>
             </div>
@@ -294,7 +294,7 @@ const ContactPage: React.FC = () => {
 
             <div className="cp-offices-cards">
               {[
-                { city: 'Chennai', title: 'Head Office', addr: '5/375, S.Kolathur, Indirapuri, Kovilambakkam, Tambaram, Tamil Nadu 600129', phone: '+91 97907 49449', email: 'reach@trdfin.in' },
+                { city: 'Chennai', title: 'Head Office', addr: '5/375, S.Kolathur, Indirapuri, Kovilambakkam, Tambaram, Tamil Nadu 600129', phone: '+91-44-40544100 / 200', email: 'info@trdfin.in' },
               ].map((office, idx) => (
                 <div key={idx} className="cp-office-card">
                   <h3>{office.city}</h3>

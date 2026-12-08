@@ -52,8 +52,8 @@ const Footer: React.FC = () => {
           {/* Center-Right: Contact */}
           <div className="nf-col nf-address">
             <span className="nf-label">Contact</span>
-            <p>+91 97907 49449</p>
-            <p className="nf-email">reach@trdfin.in</p>
+            <p>+91-44-40544100 / 200</p>
+            <p className="nf-email">info@trdfin.in</p>
           </div>
 
           {/* Right: Address */}

@@ -9,15 +9,15 @@ const TopBar: React.FC = () => {
         <div className="topbar-left">
           <div className="topbar-item">
             <Mail size={14} />
-            <span>reach@trdfin.in</span>
+            <span>info@trdfin.in</span>
           </div>
           <div className="topbar-item">
             <Phone size={14} />
-            <span>+91 97907 49449</span>
+            <span>+91-44-40544100 / 200</span>
           </div>
           <div className="topbar-item hide-mobile">
             <MapPin size={14} />
-            <span>Chennai, India</span>
+            <span>Kovilambakkam, Chennai-600129</span>
           </div>
         </div>
         <div className="topbar-right">
